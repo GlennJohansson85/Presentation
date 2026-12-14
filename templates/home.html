@@ -1,24 +1,22 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %} Portfölj - Glenn Johansson {% endblock %}
+{% block title %} Glenns portfölj {% endblock %}
 
 {% block extra_css %}
-<!-- Länka till din CSS-fil här -->
 <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
 {% endblock %}
 
 {% block content %}
 <div class="home-overlay">
-    <video class="home-video" autoplay muted loop poster="{% static 'img/video-poster.jpg' %}">
-        <source src="{% static 'video/blur.mp4' %}" type="video/mp4">
+    <video class="home-video" autoplay muted loop playsinline disablePictureInPicture="{% static 'img/video-poster.jpg' %}">
+        <source src="{% static 'video/q.mp4' %}" type="video/mp4">
     </video>
-
     <section class="page-section">
         <div class="page-container">
-            <h1> portfölj</h1>
+            <div class="pageheader">Glenns portfölj</div>
+            <hr class="hr-pageheader">
             <div class="port-grid">
-
                 <!-- E-SHOP -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-eshop.png' %}" alt="E-shop webbplats">
@@ -28,13 +26,14 @@
                         <img class="port-thumb" src="{% static 'images/eshop-desktop.png' %}" data-full="{% static 'images/eshop-desktop.png' %}" alt="Landing page">
                     </div>
                     <div class="port-card-body">
-                        <h3>E-shop</h3>
+                        <div class="portheader">E-shop</div>
+                        <hr class="hr-portheader">
                         <p>
-                            E-shop med produktkatalog, kategorier, kundkonton, varukorg och order hantering/historik.
+                            Komplett e-handelsplattform utvecklad i Django och Python med produktkatalog, varukorg, konton och orderflöde. 
+                            Utrustad med PayPal-integration, PostgreSQL-databas, Amazon S3 och molndrift via Heroku.
                         </p>
                     </div>
                 </div>
-
                 <!-- KOMPIC -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-kompic.png' %}" alt="Kompic webbplats">
@@ -44,63 +43,47 @@
                         <img class="port-thumb" src="{% static 'images/kompic-mobile-dashboard-full.png' %}" data-full="{% static 'images/kompic-mobile-dashboard-full.png' %}" alt="Hemsida i mobil format">
                     </div>
                     <div class="port-card-body">
-                        <h3>Kompic</h3>
+                        <div class="portheader">Kompic</div>
+                        <hr class="hr-portheader">
                         <p>
-                            Blog/Chatt som fungerar både på Android/iOS utan månatlig betalning till playstore/applestore. Skapad för att ha möjlighet att skicka okomprimerade bilder och mediafiler till familj och vänner
+                            Blog/Chatt som fungerar både på Android/iOS genom PWA vilket innebär ingen månatlig betalning till playstore/applestore.
+                            Skapad för att ha möjlighet att skicka okomprimerade bilder och mediafiler till familj och vänner
                         </p>
                     </div>
                 </div>
-
                 <!-- TECHNET -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-technet.png' %}" alt="Technet webbplats">
                     <div class="port-thumbs">
                         <img class="port-thumb" src="{% static 'images/technet-desktop-full.png' %}" data-full="{% static 'images/technet-desktop-full.png' %}" alt="Hemsida i full bild">
                         <img class="port-thumb" src="{% static 'images/technet-mobile-full.png' %}" data-full="{% static 'images/technet-mobile-full.png' %}" alt="Hemsida i mobil format">
-                        <button class="port-thumb port-thumb-video"
-                                type="button"
-                                data-type="video"
-                                data-src="{% static 'video/technet-video.mp4' %}"
-                                data-poster="{% static 'images/technet-thumb.png' %}"
-                                data-alt="Technet demo video"
-                                aria-label="Visa video">
-                            <img src="{% static 'images/technet-thumb.png' %}" alt="Video preview">
-                            <span class="play-icon">▶</span>
-                        </button>
                     </div>
                     <div class="port-card-body">
-                        <h3>Technet AB</h3>
+                        <div class="portheader">Technet AB</div>
+                        <hr class="hr-portheader">
                         <p>
-                            Presentationssida för ett företag.
+                            Företagspresentation byggd i Python och Django med anpassade mallar, statiska filer, uppladdad media och SQLite.
+                            Konfigurerad med inbyggd autentisering/admin och django-browser-reload för smidigt arbetsflöde.
                         </p>
                     </div>
                 </div>
-
                 <!-- RSAM -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-rsam.png' %}" alt="RSAM webbplats">
                     <div class="port-thumbs">
                         <img class="port-thumb" src="{% static 'images/rsam-full.png' %}" data-full="{% static 'images/rsam-full.png' %}" alt="Hemsida i full bild">
                         <img class="port-thumb" src="{% static 'images/rsam-mobile.png' %}" data-full="{% static 'images/rsam-mobile.png' %}" alt="Hemsida i mobil format">
-                        <button class="port-thumb port-thumb-video"
-                                type="button"
-                                data-type="video"
-                                data-src="{% static 'video/rsam-video.mp4' %}"
-                                data-poster="{% static 'images/rsam-thumb.png' %}"
-                                data-alt="RSAM demo video"
-                                aria-label="Visa video">
-                            <img src="{% static 'images/rsam-thumb.png' %}" alt="Video preview">
-                            <span class="play-icon">▶</span>
-                        </button>
                     </div>
                     <div class="port-card-body">
-                        <h3>RSAM</h3>
+                        <div class="portheader">RSAM</div>
+                        <hr class="hr-portheader">
                         <p>
-                            Hemsida åt ett rivningsbolag.
+                            Webbplats byggd åt ett rivningsbolag.
+                            Utvecklad i Python och Django med SQLite, statiska filer via WhiteNoise och Cloudinary-stöd för media.
+                            Konfigurerat för Heroku med Gunicorn.
                         </p>
                     </div>
                 </div>
-
                 <!-- TANDKLINIK -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-tandklinik.png' %}" alt="Tandklinik webbplats">
@@ -109,13 +92,14 @@
                         <img class="port-thumb" src="{% static 'images/tand-mobile-full.png' %}" data-full="{% static 'images/tand-mobile-full.png' %}" alt="hemsida i mobil format">
                     </div>
                     <div class="port-card-body">
-                        <h3>Tandklinik</h3>
+                        <div class="portheader">Tandklinik</div>
+                        <hr class="hr-portheader">
                         <p>
-                            Hemsida åt en tandklinik
+                            Webbplats utvecklad i python. Utvecklade ett eget CMS system så att kund kunde utföra uppdateringar direkt via hemsidan.
+                            Absolut inte i närheten av vad wordpress är men avsevärt säkrare och mer användarvänligt.  
                         </p>
                     </div>
                 </div>
-
                 <!-- WALL -->
                 <div class="port-col">
                     <img class="port-img" src="{% static 'images/mockup-wall.png' %}" alt="Wall webbplats">
@@ -124,21 +108,19 @@
                         <img class="port-thumb" src="{% static 'images/wall-mobile-2.png' %}" data-full="{% static 'images/wall-mobile-2.png' %}" alt="blogg post">
                     </div>
                     <div class="port-card-body">
-                        <h3>Wall</h3>
+                        <div class="portheader">Wall</div>
+                        <hr class="hr-portheader">
                         <p>
-                            Skolprojekt - Blogg
+                            Skolprojekt: Bloggapplikation byggd i Python och Django med app-uppdelning för blogg och konton, anpassad användarmodell (accounts.Profile), Cloudinary för media och SMTP-e-postkonfiguration.
                         </p>
                     </div>
-                </div>
-
+                </div>''
             </div>
-
             <!-- LIGHTBOX -->
             <div class="img-lightbox" id="imgLightbox" aria-hidden="true">
                 <button type="button" class="img-lightbox-close" id="imgLightboxClose" aria-label="Stäng bild">
                     &times;
                 </button>
-
                 <div class="img-lightbox-stage" id="imgLightboxStage">
                     <img id="lightboxImg" src="" alt="">
                     <video id="lightboxVideo" controls playsinline preload="metadata" style="display:none;"></video>

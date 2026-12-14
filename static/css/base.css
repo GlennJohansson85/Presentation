@@ -1,82 +1,33 @@
-/* ==========================================================================
-   1. NULLSTÄLLNING OCH GLOBALA INSTÄLLNINGAR
-   ========================================================================== */
+/* Moab */
+@font-face {
+    font-family: "Moab";
+    src: url("/static/font-family/Moab.ttf") format("truetype");
+}
+
+/* Quicksand */
+@font-face {
+    font-family: "Quicksand-Regular";
+    src: url("/static/font-family/Quicksand-Regular.ttf") format("truetype");
+}
+
 html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
+    height          : 100%;
+    margin          : 0 auto;
+    padding         : 0;
     background-color: #000;
 }
 
 body {
-    display: flex;
+    display       : flex;
     flex-direction: column;
-    min-height: 100vh;
 }
 
 main {
-    width: 100%;
-    margin: 0 auto;
+    width : 100%;
 }
 
-/* Typografi */
-p {
-    margin     : 0;
-    font-family: "Saira-Regular", sans-serif;
-    font-size  : 1.125rem; /* 18px */
-    line-height: 1.7;
-    color      : #f0efef;
-    text-shadow: 1px 1px 1px #000;
-    text-align : center;
-}
-
-h1 {
-    margin        : 0 0 48px;
-    text-align    : center;
-    font-family   : "Saira-SemiBold", sans-serif;
-    text-transform: uppercase;
-    font-size     : clamp(3.5rem, 8vw, 4.5rem); /* Dynamisk storlek för alla skärmar */
-    letter-spacing: 0.2px;
-    color         : #dbbe39;
-    text-shadow   : 0 0 4px rgba(255, 253, 236, 0.4),
-                    0 0 15px rgba(0, 168, 150, 0.3);
-    
-    
-}
-
-h3 {
-    margin     : 0 0 10px;
-    text-align : center;
-    font-family: "Saira-SemiBold", sans-serif;
-    font-size  : 1.75rem;
-    color      : #dbbe39;
-    text-shadow   : 0 0 1px rgba(255, 253, 236, 0.4),
-                    0 0 2px rgba(0, 168, 150, 0.3);
-}
-
-/* ==========================================================================
-   2. SEKTIONS- & CONTAINER-LAYOUT
-   ========================================================================== */
-.page-section {
-    position  : relative;
-    min-height: 100vh;
-    padding   : 40px 0 80px;
-    overflow  : hidden;
-}
-
-.page-container {
-    position : relative;
-    z-index  : 2;
-    width    : 100%;
-    max-width: 2000px;
-    margin   : 0 auto;
-    padding  : 0 24px;
-}
-
-/* Bakgrundsvideo */
 .home-overlay {
     position  : relative;
-    min-height: 100svh;
     overflow  : hidden;
 }
 
@@ -88,42 +39,73 @@ h3 {
     object-fit    : cover;
     z-index       : 1;
     pointer-events: none;
-    opacity       : 0.8;
-    filter        : brightness(0.8) contrast(1.2);
+    opacity       : 1;
+    filter        :invert(0.9);
 }
 
-/* ==========================================================================
-   3. PORTFÖLJGRID OCH KORT
-   ========================================================================== */
+.page-section {
+    position : relative;
+    max-width: 1000px;
+    margin   : 0 auto;
+    padding  : 40px 0 80px;
+    overflow : hidden;
+}
+
+.page-container {
+    position: relative;
+    z-index : 2;
+    padding : 0 24px;
+}
+
+.pageheader {
+    font-family   : "Moab", sans-serif;
+    font-size     : 100px;
+    line-height   : 0.6;
+    text-transform: uppercase;
+    color         : #f7db84;
+    pointer-events: none;
+}
+
+.hr-pageheader {
+    position  : relative;
+    z-index   : 3;
+    display   : block;
+    margin-top: 0;
+    border    : 1px solid #f7db84;
+    opacity   : 1;
+}
+
 .port-grid {
+    position             : relative;
+    z-index              : 2;
     display              : grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap                  : 28px;
-    margin               : 0 auto;
 }
 
 .port-col {
     display         : flex;
     flex-direction  : column;
-    height          : 100%;
-    background-color: rgba(48, 47, 47, 0.555);
-    border-radius   : 20px;
     overflow        : hidden;
     position        : relative;
     z-index         : 2;
-    box-shadow      : 1px 1px 12px rgba(250, 250, 250, 0.23);
+    background-color: #181818d6;
+    border          : 2px solid #fff;
+    border-radius   : 20px;
 }
 
-.port-card-body {
-    padding: 18px 20px 22px;
+p {
+    margin     : auto 0;
+    font-family: "Quicksand-Regular", sans-serif;
+    font-weight: 500;
+    font-size  : 16px;
+    line-height: 1.5;
+    color      : #fff;
 }
 
-
-
-/* Huvudbilder & Videominiatyrer */
 .port-img {
     width     : 100%;
-    height    : 280px;
+    height    : 250px;
     object-fit: contain;
     display   : block;
     padding   : 18px;
@@ -132,63 +114,56 @@ h3 {
 }
 
 .port-img:hover {
-    transform: scale(1.02);
+    transform: scale(1.1);
 }
 
-/* Tumnaglar (Bilder & Video-knappar) */
 .port-thumbs {
     display        : flex;
     flex-wrap      : wrap;
     justify-content: center;
     gap            : 10px;
-    padding        : 0 18px 18px;
 }
 
 .port-thumb {
-    width        : 86px;
-    height       : 86px;
+    width        : 84px;
+    height       : 84px;
     object-fit   : cover;
     display      : block;
     border       : 2px solid #414040;
     border-radius: 12px;
     cursor       : pointer;
     transition   : transform 0.18s ease, box-shadow 0.18s ease;
-    box-shadow      : 1px 1px 12px rgba(250, 250, 250, 0.23);
+    box-shadow   : 1px 1px 12px rgba(250, 250, 250, 0.23);
 }
 
 .port-thumb:hover {
-    transform : translateY(-2px) scale(1.05);
+    transform : translateY(-2px) scale(1.2);
     box-shadow: 0 2px 12px rgba(65, 64, 64, 0.36);
 }
 
-.port-thumb-video {
+.port-card-body {
+    flex          : 1;
+    display       : flex;
+    flex-direction: column;
+    padding       : 12px 20px 16px;
+}
+
+.portheader {
+    text-align : left;
+    font-family: "Moab", sans-serif;
+    font-size  : 32px;
+    color      : #f7db84;
+}
+
+.hr-portheader {
     position: relative;
-    padding : 0;
-    overflow: hidden;
-    border  : 2px solid #414040;
+    width   : 100%;
+    height  : 2px;
+    border  : 1.3px solid #f7db84;
+    margin  : -15px auto 7px;
+    opacity: 1;
 }
 
-.port-thumb-video img {
-    width     : 100%;
-    height    : 100%;
-    object-fit: cover;
-    display   : block;
-}
-
-.play-icon {
-    position      : absolute;
-    inset         : 0;
-    display       : grid;
-    place-items   : center;
-    font-size     : 28px;
-    color         : #fffdec;
-    background    : rgba(0, 0, 0, 0.28);
-    pointer-events: none;
-}
-
-/* ==========================================================================
-   4. LIGHTBOX
-   ========================================================================== */
 .img-lightbox {
     position  : fixed;
     inset     : 0;
@@ -202,23 +177,23 @@ h3 {
 }
 
 .img-lightbox-stage {
-    position: absolute;
-    inset: 30px;
-    overflow: auto;
-    display: grid;
+    position   : absolute;
+    inset      : 30px;
+    overflow   : auto;
+    display    : grid;
     place-items: center;
 }
 
 .img-lightbox img,
 #lightboxVideo {
-    display: block;
-    max-width: 92vw;
-    max-height: 92vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
+    display      : block;
+    max-width    : 92vw;
+    max-height   : 92vh;
+    width        : auto;
+    height       : auto;
+    object-fit   : contain;
     border-radius: 6px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    box-shadow   : 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
 .img-lightbox img {
@@ -226,46 +201,33 @@ h3 {
 }
 
 .img-lightbox.zoomed img {
-    max-width: none;
+    max-width : none;
     max-height: none;
-    cursor: zoom-out;
+    cursor    : zoom-out;
 }
 
 .img-lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 28px;
+    position  : absolute;
+    top       : 20px;
+    right     : 28px;
     background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 48px;
+    border    : none;
+    color     : #fff;
+    font-size : 48px;
     line-height: 1;
-    cursor: pointer;
-    z-index: 10000;
+    cursor    : pointer;
+    z-index   : 10000;
 }
-
-#lightboxVideo {
-    display: none;
-    background: #000;
-}
-
-/* ==========================================================================
-   5. RESPONSIVITET (MEDIA QUERIES)
-   ========================================================================== */
 
 /* Surfplatta (768px - 1024px) */
 @media (max-width: 1024px) {
-    .page-section {
-        padding   : 40px 0 80px;
-    }
-
     .page-container {
         padding: 0 20px;
     }
 
     .port-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 22px;
+        gap                  : 22px;
     }
 
     .port-img {
@@ -273,41 +235,46 @@ h3 {
     }
 
     .port-thumb {
-        width: 64px;
+        width : 64px;
         height: 64px;
     }
 }
 
 /* Mobil (Under 768px) */
 @media (max-width: 767px) {
-    p, ul, li {
-        font-size: 1rem; /* 16px */
-    }
-
     .page-section {
-        padding: 90px 0 50px;
+        padding   : 15px 0px;
     }
 
     .page-container {
         padding: 0 16px;
     }
 
+    .pageheader {
+        font-size:52px;
+    }
+
+    .hr-pageheader {
+            border : none;
+            opacity: 0;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
     .port-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap                  : 20px;
     }
 
     .port-img {
-        height: 220px;
+        height : 220px;
         padding: 14px;
     }
 
-    .port-card-title {
-        font-size: 1.375rem; /* 22px */
-    }
-
     .port-thumb {
-        width: 58px;
+        width : 58px;
         height: 58px;
     }
 }
