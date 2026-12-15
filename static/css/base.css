@@ -90,14 +90,13 @@ main {
     position        : relative;
     z-index         : 2;
     background-color: #0f0f0f;
-    border          : 2px solid #fff;
     border-radius   : 20px;
 }
 
 p {
     margin     : auto 0;
     font-family: "Quicksand", sans-serif;
-    font-size  : 16px;
+    font-size  : 17px;
     line-height: 1.8;
     color      : #fff;
 }
@@ -263,7 +262,7 @@ p {
     }
 
     p {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .port-grid {
