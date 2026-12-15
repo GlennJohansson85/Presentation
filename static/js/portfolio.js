@@ -9,8 +9,17 @@
         return;
     }
 
+    const VIDEO_PLAYBACK_RATE = 0.5; // Ändra t.ex. till 0.75 för mjukare sänkning
     let zoomLevel = 1;
     let activeType = "image";
+
+    function applyVideoPlaybackRate() {
+        if (!lightboxVideo) {
+            return;
+        }
+        lightboxVideo.defaultPlaybackRate = VIDEO_PLAYBACK_RATE;
+        lightboxVideo.playbackRate = VIDEO_PLAYBACK_RATE;
+    }
 
     function resetStage() {
         zoomLevel = 1;
@@ -102,6 +111,7 @@
         }
 
         lightboxVideo.setAttribute("aria-label", label || "Portfolio video");
+        applyVideoPlaybackRate();
         lightboxVideo.load();
 
         lightbox.classList.add("open");
@@ -129,6 +139,11 @@
         lightboxImg.style.maxHeight = "";
 
         stopVideo();
+    }
+
+    if (lightboxVideo) {
+        lightboxVideo.addEventListener("loadedmetadata", applyVideoPlaybackRate);
+        lightboxVideo.addEventListener("play", applyVideoPlaybackRate);
     }
 
     document.querySelectorAll(".port-img, .port-thumb, .exp-thumb").forEach(function (item) {

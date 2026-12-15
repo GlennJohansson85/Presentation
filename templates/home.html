@@ -9,9 +9,11 @@
 
 {% block content %}
 <div class="home-overlay">
-    <video class="home-video" autoplay muted loop playsinline disablePictureInPicture="{% static 'img/video-poster.jpg' %}">
-        <source src="{% static 'video/q-new.mp4' %}" type="video/mp4">
+
+    <video id="home-video" class="home-video" autoplay muted loop playsinline disablePictureInPicture poster="{% static 'img/video-poster.jpg' %}">
+        <source src="{% static 'video/q.mp4' %}" type="video/mp4">
     </video>
+
     <section class="page-section">
         <div class="page-container">
             <div class="pageheader">Glenns portfölj</div>
