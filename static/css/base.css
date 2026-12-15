@@ -1,13 +1,14 @@
 /* Moab */
 @font-face {
     font-family: "Moab";
-    src: url("/static/font-family/Moab.ttf") format("truetype");
+    src: url("/static/font-family/Moab.woff2") format("woff2");
 }
+
 
 /* Quicksand */
 @font-face {
-    font-family: "Quicksand-Regular";
-    src: url("/static/font-family/Quicksand-Regular.ttf") format("truetype");
+  font-family: "Quicksand";
+  src: url("/static/font-family/Quicksand.woff2") format("woff2");
 }
 
 html, body {
@@ -40,7 +41,7 @@ main {
     z-index       : 1;
     pointer-events: none;
     opacity       : 1;
-    filter        :invert(0.9);
+    filter        : invert(1);
 }
 
 .page-section {
@@ -58,7 +59,7 @@ main {
 }
 
 .pageheader {
-    font-family   : "Moab", sans-serif;
+    font-family   : "Moab", "sans-serif";
     font-size     : 100px;
     line-height   : 0.6;
     text-transform: uppercase;
@@ -89,15 +90,14 @@ main {
     overflow        : hidden;
     position        : relative;
     z-index         : 2;
-    background-color: #181818d6;
+    background-color: #181818b6;
     border          : 2px solid #fff;
     border-radius   : 20px;
 }
 
 p {
     margin     : auto 0;
-    font-family: "Quicksand-Regular", sans-serif;
-    font-weight: 500;
+    font-family: "Quicksand", sans-serif;
     font-size  : 16px;
     line-height: 1.5;
     color      : #fff;
