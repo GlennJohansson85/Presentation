@@ -148,6 +148,7 @@ p {
 .portheader {
     text-align : left;
     font-family: "Moab", sans-serif;
+    letter-spacing: 1px;
     font-size  : 32px;
     color      : #f7db84;
 }
@@ -259,6 +260,17 @@ p {
     .hr-pageheader {
         border : none;
         opacity: 0;
+    }
+
+    .portheader {
+        font-size  : 24px;
+    }
+
+    .hr-portheader {
+        height  : 2px;
+        border  : 1px solid #f7db84;
+        margin  : -11px auto 7px;
+        opacity : 1;
     }
 
     p {
